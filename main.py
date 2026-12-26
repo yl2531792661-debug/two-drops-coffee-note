@@ -10,12 +10,14 @@ Winner: Angle 2. 'Homeopathic coffee' is the sharp polite sting, and awake-out-o
 import os
 from pathlib import Path
 
+# Final line; homeopathic coffee is the polite sting.
 ENTRY = "To whoever left two drops: congratulations, you've invented homeopathic coffee. The rest of us will be over here, awake out of spite."
 
 
 def main() -> None:
     assert 1 <= len(ENTRY) <= 180, "entry must be 1 to 180 characters"
     assert ENTRY.strip(), "entry must not be only white space"
+    assert "\n" not in ENTRY, "entry must be one line"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
